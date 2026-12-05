@@ -20,21 +20,39 @@ function animateSanta() {
   santa.style.top = "110px";
   santa.style.position = "fixed";
   santa.style.zIndex = "60";
+  santa.style.animation = "none";
   image.style.display = "block";
   image.style.width = "31vw";
   image.style.minWidth = "190px";
   image.style.maxWidth = "420px";
   image.style.height = "auto";
   const startedAt = performance.now();
-  const duration = 14000;
+  const duration = 11000;
   const move = (now) => {
     const progress = Math.min((now - startedAt) / duration, 1);
-    const x = -120 + (progress * 240);
+    const x = -30 + (progress * 150);
     const tilt = Math.sin(progress * Math.PI * 4) * 2;
     santa.style.transform = `translateX(${x}vw) rotate(${tilt}deg)`;
     if (progress < 1) requestAnimationFrame(move);
   };
   requestAnimationFrame(move);
+}
+
+function createSnow() {
+  const snow = document.querySelector("#christmas-snow");
+  if (!snow) return;
+  const flakes = Array.from({ length: 42 }, (_, index) => {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = index % 3 === 0 ? "❄" : "•";
+    flake.style.left = `${Math.random() * 100}%`;
+    flake.style.animationDuration = `${7 + Math.random() * 9}s`;
+    flake.style.animationDelay = `${Math.random() * -14}s`;
+    flake.style.opacity = `${0.45 + Math.random() * 0.55}`;
+    flake.style.fontSize = `${10 + Math.random() * 12}px`;
+    return flake;
+  });
+  snow.replaceChildren(...flakes);
 }
 
 async function loadMenu() {
@@ -116,6 +134,7 @@ function bindEvents() {
   $("#copy-alias").addEventListener("click", async () => { try { await navigator.clipboard.writeText(paymentDetails.alias); $("#copy-alias").textContent = "Copiado"; setTimeout(() => { $("#copy-alias").textContent = "Copiar"; }, 1400); } catch { window.prompt("Copiá este alias:", paymentDetails.alias); } });
 }
 
+createSnow();
 animateSanta();
 init().catch((error) => { console.error(error); $("#menu-grid").innerHTML = "<p>No pudimos cargar el menú. Revisá que la página se esté abriendo desde un servidor local.</p>"; });
 
