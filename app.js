@@ -7,6 +7,8 @@ const embeddedMenu = {"brand":{"name":"Burger Lab","tagline":"Burgers & lomos - 
 
 embeddedMenu.categories.find((category) => category.name === "Burgers").items.find((item) => item.id === "fusion-alpha").price = 18000;
 embeddedMenu.categories.forEach((category) => category.items.forEach((item) => { if (item.price != null) item.price += 1000; }));
+const updatedPrices = { "fusion-alpha": 18750, "fusion-x": 16620, "doble-helice": 16620, "lab-special": 15780, "cheese-lab": 10340, "golden-burger": 17890, "burger-classic": 13830, "lomo-quantum": 17400, "lomo-neon": 17400, "lomo-classic": 15600, "combo-gran-duo": 31600, "combo-colision": 29200, "combo-doble-test": 25600, "papas-classic": 10200 };
+embeddedMenu.categories.forEach((category) => { category.items = category.items.filter((item) => item.id !== "papas-fusion"); category.items.forEach((item) => { if (updatedPrices[item.id] !== undefined) item.price = updatedPrices[item.id]; }); });
 
 async function loadMenu() {
   if (window.location.protocol === "file:") return embeddedMenu;
@@ -88,3 +90,4 @@ function bindEvents() {
 }
 
 init().catch((error) => { console.error(error); $("#menu-grid").innerHTML = "<p>No pudimos cargar el menú. Revisá que la página se esté abriendo desde un servidor local.</p>"; });
+
