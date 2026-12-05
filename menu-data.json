@@ -45,6 +45,12 @@
       ]
     },
     {
+      "name": "Opcionales",
+      "items": [
+        { "id": "pan-de-salvado", "name": "Pan de Salvado", "description": "Opcional", "price": null, "image": "assets/pan-de-salvado.png" }
+      ]
+    },
+    {
       "name": "Salsas",
       "items": [
         { "id": "salsa-lab-secret", "name": "Salsa Lab Secret", "description": "Mayonesa, mostaza y ketchup.", "price": null, "image": "assets/salsa-lab-secret.png" },
