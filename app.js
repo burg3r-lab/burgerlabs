@@ -10,21 +10,31 @@ embeddedMenu.categories.forEach((category) => category.items.forEach((item) => {
 const updatedPrices = { "fusion-alpha": 18750, "fusion-x": 16620, "doble-helice": 16620, "lab-special": 15780, "cheese-lab": 10340, "golden-burger": 17890, "burger-classic": 13830, "lomo-quantum": 17400, "lomo-neon": 17400, "lomo-classic": 15600, "combo-gran-duo": 31600, "combo-colision": 29200, "combo-doble-test": 25600, "papas-classic": 10200 };
 embeddedMenu.categories.forEach((category) => { category.items = category.items.filter((item) => item.id !== "papas-fusion"); category.items.forEach((item) => { if (updatedPrices[item.id] !== undefined) item.price = updatedPrices[item.id]; }); });
 
-function createSnow() {
-  const snow = document.querySelector("#christmas-snow");
-  if (!snow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const flakes = Array.from({ length: 34 }, (_, index) => {
-    const flake = document.createElement("span");
-    flake.className = "snowflake";
-    flake.textContent = index % 3 === 0 ? "❄" : "•";
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.animationDuration = `${7 + Math.random() * 9}s`;
-    flake.style.animationDelay = `${Math.random() * -14}s`;
-    flake.style.opacity = `${0.45 + Math.random() * 0.55}`;
-    flake.style.fontSize = `${10 + Math.random() * 12}px`;
-    return flake;
-  });
-  snow.replaceChildren(...flakes);
+function animateSanta() {
+  const santa = document.querySelector("#santa-flight");
+  const image = santa?.querySelector("img");
+  if (!santa || !image) return;
+  santa.style.display = "block";
+  santa.style.left = "0";
+  santa.style.right = "auto";
+  santa.style.top = "110px";
+  santa.style.position = "fixed";
+  santa.style.zIndex = "60";
+  image.style.display = "block";
+  image.style.width = "31vw";
+  image.style.minWidth = "190px";
+  image.style.maxWidth = "420px";
+  image.style.height = "auto";
+  const startedAt = performance.now();
+  const duration = 14000;
+  const move = (now) => {
+    const progress = Math.min((now - startedAt) / duration, 1);
+    const x = -120 + (progress * 240);
+    const tilt = Math.sin(progress * Math.PI * 4) * 2;
+    santa.style.transform = `translateX(${x}vw) rotate(${tilt}deg)`;
+    if (progress < 1) requestAnimationFrame(move);
+  };
+  requestAnimationFrame(move);
 }
 
 async function loadMenu() {
@@ -106,6 +116,6 @@ function bindEvents() {
   $("#copy-alias").addEventListener("click", async () => { try { await navigator.clipboard.writeText(paymentDetails.alias); $("#copy-alias").textContent = "Copiado"; setTimeout(() => { $("#copy-alias").textContent = "Copiar"; }, 1400); } catch { window.prompt("Copiá este alias:", paymentDetails.alias); } });
 }
 
-createSnow();
+animateSanta();
 init().catch((error) => { console.error(error); $("#menu-grid").innerHTML = "<p>No pudimos cargar el menú. Revisá que la página se esté abriendo desde un servidor local.</p>"; });
 
