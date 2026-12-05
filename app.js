@@ -46,6 +46,10 @@ function createSnow() {
     flake.className = "snowflake";
     flake.textContent = index % 3 === 0 ? "❄" : "•";
     flake.style.left = `${Math.random() * 100}%`;
+    flake.style.top = `${-30 - Math.random() * 120}px`;
+    flake.style.animationName = "fall";
+    flake.style.animationTimingFunction = "linear";
+    flake.style.animationIterationCount = "infinite";
     flake.style.animationDuration = `${7 + Math.random() * 9}s`;
     flake.style.animationDelay = `${Math.random() * -14}s`;
     flake.style.opacity = `${0.45 + Math.random() * 0.55}`;
