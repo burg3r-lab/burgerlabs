@@ -9,6 +9,7 @@ embeddedMenu.categories.find((category) => category.name === "Burgers").items.fi
 embeddedMenu.categories.forEach((category) => category.items.forEach((item) => { if (item.price != null) item.price += 1000; }));
 const updatedPrices = { "fusion-alpha": 18750, "fusion-x": 16620, "doble-helice": 16620, "lab-special": 15780, "cheese-lab": 10340, "golden-burger": 17890, "burger-classic": 13830, "lomo-quantum": 17400, "lomo-neon": 17400, "lomo-classic": 15600, "combo-gran-duo": 31600, "combo-colision": 29200, "combo-doble-test": 25600, "papas-classic": 10200 };
 embeddedMenu.categories.forEach((category) => { category.items = category.items.filter((item) => item.id !== "papas-fusion"); category.items.forEach((item) => { if (updatedPrices[item.id] !== undefined) item.price = updatedPrices[item.id]; }); });
+embeddedMenu.categories.splice(-1, 0, { name: "Opcionales", items: [{ id: "pan-de-salvado", name: "Pan de Salvado", description: "Opcional", price: null, image: "assets/pan-de-salvado.png" }] });
 
 function animateSanta() {
   const santa = document.querySelector("#santa-flight");
@@ -62,7 +63,7 @@ function createSnow() {
 async function loadMenu() {
   if (window.location.protocol === "file:") return embeddedMenu;
   try {
-    const response = await fetch("menu-data.json");
+    const response = await fetch("menu-data.json?v=menu5");
     if (!response.ok) throw new Error("No se pudo cargar menu-data.json");
     return await response.json();
   } catch (error) {
